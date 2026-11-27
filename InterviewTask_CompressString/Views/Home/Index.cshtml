@@ -1,8 +1,25 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿@model InterviewTask_CompressString.Models.CompressionViewModel
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h2>String Compression</h2>
+
+<form asp-action="Index" method="post">
+
+    <label>Original text</label>
+    <br />
+    <textarea asp-for="OriginalText"></textarea>
+    <br />
+
+    <button type="submit" name="operation" value="compress">
+        Compress
+    </button>
+
+    <button type="submit" name="operation" value="decompress">
+        Decompress
+    </button>
+
+    <br />
+    <label>Compressed text</label>
+    <br />
+    <textarea asp-for="CompressedText"></textarea>
+
+</form>

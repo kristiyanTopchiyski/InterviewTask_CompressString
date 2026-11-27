@@ -1,25 +1,43 @@
 using InterviewTask_CompressString.Models;
+using InterviewTask_CompressString.Services;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace InterviewTask_CompressString.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly ICompressionService _compressionService;
+
+        public HomeController(ICompressionService compressionService)
+        {
+            _compressionService = compressionService;
+        }
+
+        [HttpGet]
         public IActionResult Index()
         {
-            return View();
+            return View(new CompressionViewModel());
         }
 
-        public IActionResult Privacy()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Index(
+            CompressionViewModel model, string operation)
         {
-            return View();
-        }
+            if (operation == "compress")
+            {
+                model.CompressedText = _compressionService.Compress(
+                    model.OriginalText ?? string.Empty);
+            }
+            else if (operation == "decompress")
+            {
+                model.OriginalText = _compressionService.Decompress(
+                    model.CompressedText ?? string.Empty);
+            }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            ModelState.Clear();
+
+            return View(model);
         }
     }
 }

@@ -1,7 +1,16 @@
+
+
+using InterviewTask_CompressString.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<
+    ICompressionService,
+    CompressionService>();
+
+
 
 var app = builder.Build();
 
