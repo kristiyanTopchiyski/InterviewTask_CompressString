@@ -4,22 +4,18 @@
 
 <form asp-action="Index" method="post">
 
-    <label>Original text</label>
-    <br />
+    <p>Original text</p>
     <textarea asp-for="OriginalText"></textarea>
-    <br />
 
-    <button type="submit" name="operation" value="compress">
-        Compress
-    </button>
-
-    <button type="submit" name="operation" value="decompress">
-        Decompress
-    </button>
+    <p>Separation symbol</p>
+    <input asp-for="SepparationSymbol" maxlength="1" />
 
     <br />
-    <label>Compressed text</label>
-    <br />
+
+    <button name="operation" value="compress">Compress</button>
+    <button name="operation" value="decompress">Decompress</button>
+
+    <p>Compressed text</p>
     <textarea asp-for="CompressedText"></textarea>
 
 </form>

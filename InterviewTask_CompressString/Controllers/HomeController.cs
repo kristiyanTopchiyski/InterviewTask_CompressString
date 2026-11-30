@@ -21,18 +21,17 @@ namespace InterviewTask_CompressString.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Index(
-            CompressionViewModel model, string operation)
+        public IActionResult Index(CompressionViewModel model, string operation)
         {
             if (operation == "compress")
             {
                 model.CompressedText = _compressionService.Compress(
-                    model.OriginalText ?? string.Empty);
+                    model.OriginalText ?? "", model.SepparationSymbol);
             }
             else if (operation == "decompress")
             {
                 model.OriginalText = _compressionService.Decompress(
-                    model.CompressedText ?? string.Empty);
+                    model.CompressedText ?? "", model.SepparationSymbol);
             }
 
             ModelState.Clear();

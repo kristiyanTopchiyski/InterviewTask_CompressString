@@ -2,8 +2,8 @@
 {
     public interface ICompressionService
     {
-        string Compress(string input);
+        string Compress(string input, char sepparationSymbol);
 
-        string Decompress(string input);
+        string Decompress(string input, char sepparationSymbol);
     }
 }
