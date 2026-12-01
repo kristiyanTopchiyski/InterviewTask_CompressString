@@ -1,9 +1,10 @@
-﻿namespace InterviewTask_CompressString.Services
-{
-    public interface ICompressionService
-    {
-        string Compress(string input, char sepparationSymbol);
+﻿using InterviewTask_CompressString.Models;
 
-        string Decompress(string input, char sepparationSymbol);
-    }
+namespace InterviewTask_CompressString.Services;
+
+public interface ICompressionService
+{
+    CompressionResult Compress(string input, char sepparationSymbol);
+
+    CompressionResult Decompress(string input, char sepparationSymbol);
 }

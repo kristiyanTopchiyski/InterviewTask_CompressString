@@ -6,10 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddScoped<
-    ICompressionService,
-    CompressionService>();
-
+builder.Services.AddScoped<ICompressionService, CompressionService>();
+builder.Services.AddSingleton<IMemorySizeService, MemorySizeService>();
 
 
 var app = builder.Build();
